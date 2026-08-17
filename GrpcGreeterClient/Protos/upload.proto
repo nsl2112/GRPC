@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option csharp_namespace = "Upload";
+
+package upload;
+
+service Upload {
+    rpc UpLoadData (stream DataChunk) returns (UploadResponse);
+}
+
+message DataChunk {
+    bytes Data = 1;
+    int32 ChunkNumber = 2;
+}
+
+message UploadResponse {
+    int32 TotalBytes = 1;
+    int32 ChunkCount = 2;
+    bool Success = 3;
+    string Message = 4;
+}

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcStock";
+
+package stock;
+
+service Stock {
+    rpc GetStockPrices (StockRequest) returns (stream StockResponse);
+}
+
+message StockRequest {
+
+}
+
+message StockResponse {
+    string Symbol = 1;
+    uint32 Price = 2;
+}
+
